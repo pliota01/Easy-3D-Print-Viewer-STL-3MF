@@ -44,10 +44,3 @@ const notices = ['three', 'fflate'].map((name) => {
   return `${name} ${version}\n\n${readFileSync(`node_modules/${name}/LICENSE`, 'utf8').trim()}\n`;
 });
 writeFileSync('dist/THIRD_PARTY_NOTICES.txt', `This extension contains the following libraries.\n\n${notices.join(`\n${'-'.repeat(72)}\n\n`)}`);
-
-if (production) {
-  const { publisher, repository } = JSON.parse(readFileSync('package.json', 'utf8'));
-  if (publisher === 'easy-3d-viewers') console.warn('Before publishing: set "publisher" in package.json to your own publisher ID.');
-  if (repository.url.includes('/OWNER/')) console.warn('Before publishing: replace OWNER in the package.json links with your GitHub name.');
-  if (/^Copyright \(c\) \d+\s*$/m.test(readFileSync('LICENSE', 'utf8'))) console.warn('Before publishing: add your name to the copyright line in LICENSE.');
-}

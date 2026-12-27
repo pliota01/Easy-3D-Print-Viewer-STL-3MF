@@ -2,17 +2,17 @@
   "name": "easy-3d-print-viewer",
   "displayName": "Easy 3D Print Viewer: STL & 3MF",
   "description": "Click an STL or 3MF file and see it. Move and arrange 3MF objects and save the file. Sizes, measuring, cutaway views, mesh check and live reload.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "PanayiotisLiotatis",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/easy-3d-print-viewer.git"
+    "url": "https://github.com/pliota01/Easy-3D-Print-Viewer-STL-3MF.git"
   },
-  "homepage": "https://github.com/OWNER/easy-3d-print-viewer#readme",
+  "homepage": "https://github.com/pliota01/Easy-3D-Print-Viewer-STL-3MF#readme",
   "bugs": {
-    "url": "https://github.com/OWNER/easy-3d-print-viewer/issues"
+    "url": "https://github.com/pliota01/Easy-3D-Print-Viewer-STL-3MF/issues"
   },
   "engines": {
     "vscode": "^1.85.0"
