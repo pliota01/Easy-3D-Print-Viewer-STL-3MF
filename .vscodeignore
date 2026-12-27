@@ -1,0 +1,10 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!dist/*.js
+!dist/*.css
+!dist/*.txt
+!media/*.svg
+!media/icon.png

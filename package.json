@@ -1,0 +1,261 @@
+{
+  "name": "easy-3d-print-viewer",
+  "displayName": "Easy 3D Print Viewer: STL & 3MF",
+  "description": "Click an STL or 3MF file and see it. Move and arrange 3MF objects and save the file. Sizes, measuring, cutaway views, mesh check and live reload.",
+  "version": "1.0.0",
+  "publisher": "PanayiotisLiotatis",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/easy-3d-print-viewer.git"
+  },
+  "homepage": "https://github.com/OWNER/easy-3d-print-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/OWNER/easy-3d-print-viewer/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "stl",
+    "3mf",
+    "3d",
+    "3d printing",
+    "viewer",
+    "mesh",
+    "cad",
+    "slicer",
+    "bambu",
+    "orca",
+    "prusa",
+    "arrange"
+  ],
+  "main": "./dist/extension.js",
+  "browser": "./dist/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "easy3dViewer.stl",
+        "displayName": "Easy 3D Viewer (STL)",
+        "selector": [
+          {
+            "filenamePattern": "*.stl"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "easy3dViewer.3mf",
+        "displayName": "Easy 3D Viewer (3MF)",
+        "selector": [
+          {
+            "filenamePattern": "*.3mf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "stl",
+        "aliases": [
+          "STL model"
+        ],
+        "extensions": [
+          ".stl"
+        ],
+        "icon": {
+          "light": "./media/stl-light.svg",
+          "dark": "./media/stl-dark.svg"
+        }
+      },
+      {
+        "id": "3mf",
+        "aliases": [
+          "3MF model"
+        ],
+        "extensions": [
+          ".3mf"
+        ],
+        "icon": {
+          "light": "./media/3mf-light.svg",
+          "dark": "./media/3mf-dark.svg"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "easy3dViewer.open",
+        "title": "Open in 3D Viewer",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.openExternally",
+        "title": "Open in Another App",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.fit",
+        "title": "Fit Model to Window",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.move",
+        "title": "Move Objects",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.arrange",
+        "title": "Arrange All Objects",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.measure",
+        "title": "Measure Distance",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.section",
+        "title": "Cut Open",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.togglePanel",
+        "title": "Show or Hide Information",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.copyImage",
+        "title": "Copy Picture",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.saveImage",
+        "title": "Save Picture...",
+        "category": "3D Viewer"
+      },
+      {
+        "command": "easy3dViewer.exportStl",
+        "title": "Export as STL...",
+        "category": "3D Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "easy3dViewer.open",
+          "when": "resourceExtname =~ /^\\.(stl|3mf)$/i",
+          "group": "navigation@1"
+        },
+        {
+          "command": "easy3dViewer.openExternally",
+          "when": "resourceExtname =~ /^\\.(stl|3mf)$/i && resourceScheme == file && !isWeb && !remoteName",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "easy3dViewer.openExternally",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./ && !isWeb && !remoteName"
+        },
+        {
+          "command": "easy3dViewer.fit",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.move",
+          "when": "activeCustomEditorId == easy3dViewer.3mf"
+        },
+        {
+          "command": "easy3dViewer.arrange",
+          "when": "activeCustomEditorId == easy3dViewer.3mf"
+        },
+        {
+          "command": "easy3dViewer.measure",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.section",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.togglePanel",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.copyImage",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.saveImage",
+          "when": "activeCustomEditorId =~ /^easy3dViewer\\./"
+        },
+        {
+          "command": "easy3dViewer.exportStl",
+          "when": "activeCustomEditorId == easy3dViewer.3mf"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Easy 3D Viewer",
+      "properties": {
+        "easy3dViewer.upAxis": {
+          "type": "string",
+          "enum": [
+            "Z",
+            "Y"
+          ],
+          "default": "Z",
+          "scope": "resource",
+          "markdownDescription": "Which axis points up when a file is opened. 3D printing uses Z, many games and animation tools use Y. Press `U` in the viewer to switch for one file."
+        },
+        "easy3dViewer.fileUnit": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in"
+          ],
+          "default": "mm",
+          "scope": "resource",
+          "description": "STL files do not say which unit they use. This is the unit assumed when a file is opened. It can be changed for one file in the information panel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node build.mjs --tests && node --test test/out/*.test.mjs",
+    "vscode:prepublish": "npm run typecheck && node build.mjs --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2"
+  }
+}
